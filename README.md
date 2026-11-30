@@ -6,7 +6,7 @@ Reference implementation, numerical theorem verification suite, and outlier-reje
 
 > **The Variable-Exponent Feedback Operator $\hat{\Omega}_G$ and Its Odd Extension on Unital $C^*$-Algebras**  
 > Benjamin Edward Gray (2026)  
-> Version 1 DOI: [10.5281/zenodo.24445638](https://doi.org/10.5281/zenodo.24445638) · Concept DOI: [10.5281/zenodo.24445637](https://doi.org/10.5281/zenodo.24445637)
+> Version 2 DOI: [10.5281/zenodo.24445638](https://doi.org/10.5281/zenodo.24690205) · Concept DOI: [10.5281/zenodo.24445637](https://doi.org/10.5281/zenodo.24445637)
 
 ## Repository Structure
 
