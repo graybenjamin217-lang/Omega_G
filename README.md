@@ -12,12 +12,20 @@ Reference implementation, numerical theorem verification suite, and outlier-reje
 
 ```text
 Omega_G/
-├── omega_g.py              # Core scalar, Hermitian C*-algebra, and non-normal implementations
-├── test_omega_g.py         # Strict pytest suite verifying all theorems + all 5 edge cases
-├── benchmark_bandpass.py   # Honest head-to-head bandpass outlier-rejection benchmark
-├── requirements.txt        # Python dependencies
-├── CITATION.cff            # Machine-readable citation metadata
-└── LICENSE                 # Software license
+├── omega_g.py                  # Core scalar, Hermitian C*-algebra, and non-normal implementations
+├── test_omega_g.py             # Strict pytest suite verifying all theorems + edge cases
+├── benchmark_bandpass.py       # Head-to-head bandpass outlier-rejection benchmark
+├── generate_figures.py         # Reproducible 300-DPI publication figure generator
+├── figures/                    # Generated figures (Fig. 1 – Fig. 4)
+│   ├── fig1_generator_basins.png
+│   ├── fig2_spectral_gate_iterates.png
+│   ├── fig3_stability_quadratic.png
+│   └── fig4_bch_fourth_order.png
+├── paper/
+│   └── omega_g_paper1.tex      # Canonical LaTeX manuscript source (with figures wired in)
+├── requirements.txt            # Python dependencies (numpy, pytest, matplotlib)
+├── CITATION.cff                # Machine-readable citation metadata
+└── LICENCE.md                  # Software license (PolyForm Noncommercial 1.0.0)
 ```
 ## Quickstart
 
@@ -25,6 +33,7 @@ Omega_G/
 pip install -r requirements.txt
 pytest -v
 python benchmark_bandpass.py
+python generate_figures.py
 ```
 
 ## Test Results
