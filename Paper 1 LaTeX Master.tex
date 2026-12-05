@@ -1,0 +1,400 @@
+\documentclass[11pt, a4paper]{article}
+
+\usepackage[a4paper, margin=2.5cm]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{amsmath, amssymb, amsthm, mathtools}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{microtype}
+\usepackage[colorlinks=true, linkcolor=blue!60!black, citecolor=blue!60!black, urlcolor=blue!60!black]{hyperref}
+
+% Theorem environments
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+% Custom macros for clean notation
+\newcommand{\Omg}{\hat{\Omega}_G}
+\newcommand{\OmgOdd}{\hat{\Omega}_G^{\mathrm{odd}}}
+\newcommand{\Id}{\mathbf{I}}
+\newcommand{\Acal}{\mathcal{A}}
+\newcommand{\Asa}{\mathcal{A}_{\mathrm{sa}}}
+\newcommand{\Apos}{\mathcal{A}_{+}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\C}{\mathbb{C}}
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\fodd}{f_{\mathrm{odd}}}
+\newcommand{\xmax}{x_{\max}}
+\newcommand{\xcrit}{x_{\mathrm{crit}}}
+
+\title{\textbf{The Variable-Exponent Feedback Operator $\Omg$ and Its Odd Extension on Unital $C^*$-Algebras}}
+
+\author{
+  Benjamin Edward Gray\thanks{Independent Researcher, Missouri, USA. Email: \texttt{graybenjamin217@gmail.com}. ORCID: \href{https://orcid.org/0009-0005-8190-2624}{\texttt{0009-0005-8190-2624}}.}
+}
+
+\date{November 30, 2026 \quad (Version 2.0)}
+
+\begin{document}
+
+\maketitle
+
+\begin{center}
+  \small
+  \textbf{Concept DOI:} \href{https://doi.org/10.5281/zenodo.24445637}{\texttt{10.5281/zenodo.24445637}} \quad $\cdot$ \quad
+  \textbf{Repository:} \href{https://github.com/graybenjamin217-lang/Omega_G}{\texttt{github.com/graybenjamin217-lang/Omega\_G}} \\
+  \textbf{License:} \href{https://creativecommons.org/licenses/by/4.0/}{CC BY 4.0 (Attribution 4.0 International)}
+\end{center}
+
+\vspace{0.5em}
+
+\begin{abstract}
+We analyze the nonlinear operator $\Omg$ defined on the positive cone $\Apos$ of a unital $C^*$-algebra $\Acal$ via continuous functional calculus by the scalar generator $f(x) = x^{1/x - 1}$ ($x > 0$, $f(0) = 0$), together with its odd reflection $\OmgOdd$ on the self-adjoint space $\Asa$. We prove that $\fodd \in C^\infty(\R)$ with all derivatives vanishing at the origin (forming a flat, non-real-analytic smooth function), yielding five fixed points on $\R$: three superattracting fixed points at $\{-1, 0, +1\}$ separated by twin hyperbolic repellers at $\pm 1/2$ with multiplier $1 + 2\ln 2 \approx 2.3863$. Around $\pm\Id$, we derive the operator Taylor expansion through fourth order, evaluate the first and second Fr\'echet derivatives ($D\Omg(\Id) = 0$, $D^2\Omg(\Id)[\hat{H}, \hat{K}] = -(\hat{H}\hat{K} + \hat{K}\hat{H})$), and establish the local derivative stability radius $\delta \approx 0.27417216$ with quadratic error constants $K_\delta \approx 1.5166$ (sharp) and $C_\delta \approx 2.8128$ (Lagrange). Under iteration, we prove that for any $\hat{A} \in \Asa$ whose spectrum is disjoint from $\{\pm 1/2, \pm \xmax\}$ ($\xmax \approx 2.88747485$), the iterates $(\OmgOdd)^{\circ n}(\hat{A})$ converge in operator norm to the self-adjoint partial symmetry $P_+ - P_- \in \Acal$, where $P_\pm = \mathbf{1}_{\pm(1/2, \xmax)}(\hat{A})$. Finally, we record the symmetric Baker--Campbell--Hausdorff expansion of $\Omg(e^{\hat{X}/2} e^{\hat{Y}} e^{\hat{X}/2})$, showing that nested commutators vanish through third order and enter first at fourth order in $\|\hat{X}\| + \|\hat{Y}\|$.
+\end{abstract}
+
+\noindent\textbf{Keywords:} $C^*$-algebras; continuous functional calculus; nonlinear operator dynamics; variable-exponent feedback operator; Fr\'echet derivatives; spectral projections; quadratic convergence; Baker--Campbell--Hausdorff formula.
+
+\section{Scalar Generator and Smooth Odd Extension}
+
+Define the scalar generator $f : [0, \infty) \to [0, 1]$ by
+\begin{equation}\label{eq:scalar_gen}
+  f(x) :=
+  \begin{cases}
+    x^{\frac{1}{x} - 1} = \exp\!\left(\dfrac{1-x}{x}\ln x\right), & x > 0, \\[8pt]
+    0, & x = 0,
+  \end{cases}
+\end{equation}
+and define its odd extension $\fodd : \R \to [-1, 1]$ by
+\begin{equation}\label{eq:odd_ext}
+  \fodd(x) := \operatorname{sgn}(x)\, f(|x|) =
+  \begin{cases}
+    f(x), & x > 0, \\
+    0, & x = 0, \\
+    -f(-x), & x < 0.
+  \end{cases}
+\end{equation}
+
+\begin{proposition}[Smoothness and Flatness at the Origin]\label{prop:smoothness}
+The function $f$ satisfies $f(1) = 1$, $0 < f(x) \le 1$ for all $x > 0$, $\lim_{x \to 0^+} f(x) = 0$, and $\lim_{x \to \infty} f(x) = 0$. Moreover, $\fodd \in C^\infty(\R)$ with $\fodd^{(n)}(0) = 0$ for every integer $n \ge 0$; in particular, $\fodd$ is a flat, non-real-analytic smooth function at $0$. For $0 < x \le e^{-1}$, one has the explicit decay bound
+\begin{equation}\label{eq:flat_bound}
+  f(x) \le e \exp\!\left(-\frac{1}{x}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+For $x > 0$, writing $\ln f(x) = \left(\frac{1}{x} - 1\right)\ln x$ gives $\ln f(1) = 0$ and $\ln f(x) < 0$ for all $x \ne 1$ (since $1 - x$ and $\ln x$ have opposite signs). As $x \to 0^+$, $\frac{1-x}{x}\ln x \to -\infty$, so $f(x) \to 0$. As $x \to \infty$, $\frac{1-x}{x}\ln x \sim -\ln x \to -\infty$, so $f(x) \to 0$. For $0 < x \le e^{-1}$, we have $\ln x \le -1$, hence
+\[
+  \ln f(x) = \frac{\ln x}{x} - \ln x \le -\frac{1}{x} + 1 \implies f(x) \le e \exp\!\left(-\frac{1}{x}\right).
+\]
+By induction on $n \ge 1$, the $n$-th derivative on $(0, \infty)$ takes the form
+\[
+  f^{(n)}(x) = f(x)\, \frac{P_n(x, \ln x)}{x^{2n}},
+\]
+where $P_n$ is a polynomial in $x$ and $\ln x$. Because $f(x) \le e \exp(-1/x)$ on $(0, e^{-1}]$ decays faster than any negative power of $x$ or power of $|\ln x|$, we have $\lim_{x \to 0^+} f^{(n)}(x) = 0$ for all $n \ge 0$. By odd symmetry, $\lim_{x \to 0^-} \fodd^{(n)}(x) = (-1)^{n+1} \lim_{x \to 0^+} f^{(n)}(x) = 0$. Thus $\fodd \in C^\infty(\R)$ with vanishing Taylor series at $0$. Since $\fodd(x) \ne 0$ for all $x \ne 0$, its Taylor series at $0$ does not converge to $\fodd$ on any neighborhood of $0$, confirming that $\fodd$ is not real-analytic at the origin.
+\end{proof}
+
+\section{Functional Calculus Lift on Unital $C^*$-Algebras}
+
+Let $\Acal$ be a unital $C^*$-algebra with identity $\Id$, self-adjoint space $\Asa := \{\hat{A} \in \Acal : \hat{A}^* = \hat{A}\}$, positive cone $\Apos := \{\hat{A} \in \Asa : \sigma(\hat{A}) \subseteq [0, \infty)\}$, and strictly positive invertible cone $\Apos^\times := \{\hat{A} \in \Apos : \sigma(\hat{A}) \subseteq (0, \infty)\}$.
+
+\begin{definition}[The Operators $\Omg$ and $\OmgOdd$]\label{def:omega_g}
+By the continuous functional calculus for self-adjoint elements of $\Acal$ \cite{Murphy1990, Pedersen1979}, define the nonlinear operators
+\begin{align}
+  \Omg &: \Apos \to \Apos, & \Omg(\hat{A}) &:= f(\hat{A}), \\
+  \OmgOdd &: \Asa \to \Asa, & \OmgOdd(\hat{A}) &:= \fodd(\hat{A}).
+\end{align}
+On $\Apos^\times$, the positive-cone operator admits the explicit representation $\Omg(\hat{A}) = \exp\!\big((\hat{A}^{-1} - \Id)\ln \hat{A}\big)$.
+\end{definition}
+
+\begin{proposition}[Structural Properties]\label{prop:structural}
+For every $\hat{A} \in \Asa$ with Jordan decomposition $\hat{A} = \hat{A}_+ - \hat{A}_-$ ($\hat{A}_\pm \in \Apos$, $\hat{A}_+\hat{A}_- = 0$):
+\begin{enumerate}[label=(\roman*)]
+  \item $\OmgOdd(\hat{A}) = \Omg(\hat{A}_+) - \Omg(\hat{A}_-) \in \Asa$, and $\OmgOdd|_{\Apos} = \Omg$.
+  \item $\OmgOdd(-\hat{A}) = -\OmgOdd(\hat{A})$ and $[\OmgOdd(\hat{A}), \hat{A}] = 0$.
+  \item $\|\OmgOdd(\hat{A})\| \le 1$, and $\sigma\big(\OmgOdd(\hat{A})\big) = \fodd\big(\sigma(\hat{A})\big)$.
+  \item Both $\Omg$ and $\OmgOdd$ are norm-continuous on their domains, and for all $n \ge 1$, $(\OmgOdd)^{\circ n}(\hat{A}) = \fodd^{\circ n}(\hat{A})$.
+\end{enumerate}
+\end{proposition}
+
+\begin{proof}
+Every claim follows directly from the isometric $*$-isomorphism $C(\sigma(\hat{A})) \cong C^*(\Id, \hat{A})$ given by continuous functional calculus, the scalar identity $\fodd(t) = f(\max(t,0)) - f(\max(-t,0))$ (using $f(0)=0$), and $\sup_{t \in \R} |\fodd(t)| = 1$.
+\end{proof}
+
+\section{Fixed-Point Structure and Global Scalar Dynamics}
+
+Differentiating $\ln f(x) = (1/x - 1)\ln x$ on $(0, \infty)$ yields
+\begin{equation}\label{eq:fprime}
+  f'(x) = f(x)\,\frac{1 - x - \ln x}{x^2}, \qquad x > 0.
+\end{equation}
+Because $g(x) := 1 - x - \ln x$ satisfies $g'(x) = -1 - x^{-1} < 0$ and $g(1) = 0$, $f$ is strictly increasing on $[0, 1]$, attains its unique global maximum $f(1) = 1$, and is strictly decreasing on $[1, \infty)$.
+
+\begin{theorem}[Fixed Points and Global Basins of $\fodd$]\label{thm:fixed_points}
+The map $\fodd : \R \to [-1, 1]$ has exactly five real fixed points:
+\begin{itemize}
+  \item Superattracting fixed points at $x^* \in \{-1, 0, +1\}$:
+  \[
+    \fodd'(-1) = \fodd'(0) = \fodd'(+1) = 0.
+  \]
+  \item Hyperbolic repelling fixed points at $x^* = \pm 1/2$:
+  \[
+    \fodd'\!\left(\pm\frac{1}{2}\right) = \frac{1}{2}\cdot\frac{1 - \frac{1}{2} - \ln(1/2)}{(1/2)^2} = 1 + 2\ln 2 \approx 2.38629436 > 1.
+  \]
+\end{itemize}
+Let $\xmax \approx 2.88747485$ be the unique root of $f(x) = 1/2$ in $(1, \infty)$. Then the real line partitions into exact dynamical basins under iteration $x_{n+1} = \fodd(x_n)$:
+\begin{itemize}
+  \item $B(+1) = (1/2, \xmax)$: every $x \in (1/2, \xmax)$ satisfies $\fodd^{\circ n}(x) \to +1$ (monotonically increasing for $x \in (1/2, 1]$, and entering $(1/2, 1)$ in one step for $x \in (1, \xmax)$).
+  \item $B(-1) = (-\xmax, -1/2)$: every $x \in (-\xmax, -1/2)$ satisfies $\fodd^{\circ n}(x) \to -1$ by odd symmetry.
+  \item $B(0) = (-1/2, 1/2) \cup (-\infty, -\xmax) \cup (\xmax, \infty)$: every $x \in B(0)$ satisfies $\fodd^{\circ n}(x) \to 0$.
+  \item Boundary points: $\pm 1/2$ are fixed repellers, and $\pm \xmax$ are pre-fixed points mapping in one step onto $\pm 1/2$.
+\end{itemize}
+\end{theorem}
+
+\begin{proof}
+By odd symmetry, it suffices to analyze $x \ge 0$. For $x > 0$, $f(x) = x$ is equivalent to $(1/x - 1)\ln x = \ln x$, i.e., $(1/x - 2)\ln x = 0$, whose only positive solutions are $x = 1/2$ and $x = 1$. Together with $f(0) = 0$, this yields $\{-1, -1/2, 0, 1/2, 1\}$.
+
+For $x \in (0, 1/2)$, we have $1/x - 1 > 1$ and $\ln x < 0$, so $0 < f(x) < x$; hence $f^{\circ n}(x)$ decreases monotonically to a fixed point in $[0, 1/2)$, which must be $0$. For $x \in (1/2, 1)$, $0 < 1/x - 1 < 1$ and $\ln x < 0$, giving $x < f(x) < 1$; hence $f^{\circ n}(x)$ increases monotonically to $1$. Since $f$ decreases strictly from $1$ to $0$ on $[1, \infty)$, there is a unique $\xmax > 1$ with $f(\xmax) = 1/2$. For $x \in (1, \xmax)$, $f(x) \in (1/2, 1)$, placing $f(x)$ in the monotone basin of $1$; for $x > \xmax$, $f(x) \in (0, 1/2)$, placing $f(x)$ in the monotone basin of $0$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../figures/fig1_generator_basins.png}
+  \caption{The smooth odd scalar generator $\fodd(x)$ on $[-4, 4]$ alongside the diagonal $y = x$, illustrating the three superattracting fixed points $\{-1, 0, +1\}$, twin hyperbolic repellers $\pm 1/2$, outer pre-fixed boundaries $\pm \xmax \approx \pm 2.8875$, and the resulting global basin partition of Theorem~\ref{thm:fixed_points}.}
+  \label{fig:generator_basins}
+\end{figure}
+
+\section{Local Fr\'echet Expansions Around $\pm\Id$ and $0$}
+
+\begin{theorem}[Operator Taylor Expansion and Fr\'echet Derivatives at $\pm\Id$]\label{thm:frechet}
+The scalar function $f(1+h)$ is holomorphic on the open unit disk $|h| < 1$ with Maclaurin expansion
+\begin{equation}\label{eq:maclaurin}
+  f(1+h) = 1 - h^2 + \frac{3}{2}h^3 - \frac{4}{3}h^4 + O(h^5).
+\end{equation}
+Consequently, for every $\hat{H} \in \Asa$ with $\|\hat{H}\| < 1$, $\Id + \hat{H} \in \Apos^\times$ and
+\begin{equation}\label{eq:op_taylor}
+  \Omg(\Id + \hat{H}) = \Id - \hat{H}^2 + \frac{3}{2}\hat{H}^3 - \frac{4}{3}\hat{H}^4 + O(\|\hat{H}\|^5),
+\end{equation}
+and symmetrically at $-\Id$,
+\begin{equation}\label{eq:op_taylor_neg}
+  \OmgOdd(-\Id + \hat{H}) = -\Id + \hat{H}^2 + \frac{3}{2}\hat{H}^3 + \frac{4}{3}\hat{H}^4 + O(\|\hat{H}\|^5).
+\end{equation}
+In particular, $\Omg$ is Fr\'echet $C^\infty$ on the open ball $\{\Id + \hat{H} : \hat{H} \in \Asa,\, \|\hat{H}\| < 1\}$ with first and second Fr\'echet derivatives at $\Id$ given for all $\hat{H}, \hat{K} \in \Asa$ by
+\begin{equation}\label{eq:frechet_derivs}
+  D\Omg(\Id)[\hat{H}] = 0, \qquad D^2\Omg(\Id)[\hat{H}, \hat{K}] = -(\hat{H}\hat{K} + \hat{K}\hat{H}).
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+For $|h| < 1$, expand $\frac{1}{1+h} - 1 = -h + h^2 - h^3 + h^4 - \cdots$ and $\ln(1+h) = h - \frac{1}{2}h^2 + \frac{1}{3}h^3 - \frac{1}{4}h^4 + \cdots$. Their product is
+\[
+  \ln f(1+h) = -h^2 + \frac{3}{2}h^3 - \frac{11}{6}h^4 + O(h^5).
+\]
+Exponentiating gives
+\[
+  f(1+h) = 1 + \left(-h^2 + \frac{3}{2}h^3 - \frac{11}{6}h^4\right) + \frac{1}{2}\left(-h^2\right)^2 + O(h^5) = 1 - h^2 + \frac{3}{2}h^3 - \frac{4}{3}h^4 + O(h^5).
+\]
+Since the power series converges absolutely on $|h| < 1$, continuous functional calculus yields \eqref{eq:op_taylor} in operator norm on $\|\hat{H}\| < 1$, and \eqref{eq:op_taylor_neg} follows from $\OmgOdd(-\Id + \hat{H}) = -\Omg(\Id - \hat{H})$. From \eqref{eq:op_taylor}, the linear term vanishes so $D\Omg(\Id)[\hat{H}] = 0$, and the quadratic term is $Q(\hat{H}) = -\hat{H}^2$. By non-commutative polarization of the symmetric bilinear form $D^2\Omg(\Id)[\hat{H}, \hat{K}]$ \cite{Cartan1971, Zeidler1986},
+\[
+  D^2\Omg(\Id)[\hat{H}, \hat{K}] = Q(\hat{H} + \hat{K}) - Q(\hat{H}) - Q(\hat{K}) = -(\hat{H}\hat{K} + \hat{K}\hat{H}),
+\]
+which reduces to $-2\hat{H}^2$ on the diagonal $\hat{K} = \hat{H}$.
+\end{proof}
+
+\begin{proposition}[Fr\'echet Super-Attraction at $0$]\label{prop:zero_attractor}
+The odd extension $\OmgOdd : \Asa \to \Asa$ is Fr\'echet differentiable at $0$ with $D\OmgOdd(0) = 0$. Specifically, for every $\hat{H} \in \Asa$ with $0 < \|\hat{H}\| \le e^{-1}$,
+\begin{equation}
+  \|\OmgOdd(\hat{H})\| = f(\|\hat{H}\|) \le e \exp\!\left(-\frac{1}{\|\hat{H}\|}\right).
+\end{equation}
+\end{proposition}
+
+\begin{proof}
+Since $f$ is strictly increasing on $[0, 1]$ and $\sigma(|\hat{H}|) \subseteq [0, \|\hat{H}\|]$ with $\|\hat{H}\| \in \sigma(|\hat{H}|)$, continuous functional calculus gives $\|\OmgOdd(\hat{H})\| = \sup_{\lambda \in \sigma(\hat{H})} |\fodd(\lambda)| = f(\|\hat{H}\|)$. For $\|\hat{H}\| \le e^{-1}$, Proposition~\ref{prop:smoothness} yields $f(\|\hat{H}\|) \le e\exp(-1/\|\hat{H}\|)$, so $\|\OmgOdd(\hat{H})\| / \|\hat{H}\| \to 0$ as $\|\hat{H}\| \to 0$.
+\end{proof}
+
+\section{Quantitative Stability Radius and Quadratic Error Bounds}
+
+To quantify local contraction around $\Id$ (and symmetrically around $-\Id$), we examine the derivative condition $|f'(x)| < 1$. While $f'(x) = 1$ admits two roots on $(0, 1)$ (a smaller root near $0.28240205$ in the basin of $0$ and a larger root in the basin of $1$), on $(1/2, 1)$ the derivative $f'(x) > 0$ decreases strictly across $1$ at the unique root $\xcrit \in (1/2, 1)$ solving $f'(\xcrit) = 1$:
+\begin{equation}
+  \xcrit \approx 0.72582784, \qquad \delta := 1 - \xcrit \approx 0.27417216.
+\end{equation}
+On $[1, \infty)$, $|f'(x)| < 0.35 < 1$ everywhere. Thus the maximal symmetric interval around unity on which $|f'(x)| \le 1$ is $[1 - \delta, 1 + \delta] \approx [0.72582784, 1.27417216]$, and $f([1-\delta, 1+\delta]) = [f(\xcrit), 1] \approx [0.8859958, 1] \subset [1-\delta, 1+\delta]$.
+
+Differentiating $f'(x)$ gives the second derivative on $(0, \infty)$:
+\begin{equation}
+  f''(x) = f(x)\left[\left(\frac{1 - x - \ln x}{x^2}\right)^2 + \frac{x - 3 + 2\ln x}{x^3}\right].
+\end{equation}
+On $[1-\delta, 1+\delta]$, $|f''(x)|$ attains its maximum at the lower endpoint $\xcrit$, where $f''(\xcrit) \approx -5.625588$. Define the Lagrange Taylor constant $C_\delta$ and the sharp quadratic ratio constant $K_\delta$:
+\begin{align}
+  C_\delta &:= \frac{1}{2}\max_{|h| \le \delta} |f''(1+h)| = \frac{1}{2}|f''(\xcrit)| \approx 2.812794, \\
+  K_\delta &:= \sup_{0 < |h| \le \delta} \frac{|f(1+h) - 1|}{h^2} = \frac{1 - f(\xcrit)}{\delta^2} \approx 1.516611.
+\end{align}
+
+\begin{theorem}[Local Contraction and Quadratic Convergence]\label{thm:stability}
+Let $\hat{H} \in \Asa$ satisfy $\|\hat{H}\| \le \delta \approx 0.27417216$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item For every integer $n \ge 1$, the iterates $\hat{A}_n := \Omg^{\circ n}(\Id + \hat{H})$ remain in the closed ball $\|\hat{A}_n - \Id\| \le \delta$ and satisfy the single-step quadratic bound
+  \begin{equation}
+    \|\Omg(\Id + \hat{H}) - \Id\| \le K_\delta \|\hat{H}\|^2 \le C_\delta \|\hat{H}\|^2.
+  \end{equation}
+  \item Because $K_\delta \delta \approx 0.4158 < 1$ (and $C_\delta \delta \approx 0.7712 < 1$), recursive iteration converges quadratically in operator norm:
+  \begin{equation}
+    \|\hat{A}_n - \Id\| \le \frac{1}{K_\delta}\big(K_\delta \|\hat{H}\|\big)^{2^n} \xrightarrow[n \to \infty]{} 0.
+  \end{equation}
+  \item On any commutative $C^*$-subalgebra of $\Acal$ (in particular, along the abelian orbit $C^*(\Id, \hat{H})$), for every $r \in (0, \delta)$, $\Omg$ is additionally a strict Lipschitz contraction on the ball $\|\hat{A} - \Id\| \le r$ with Lipschitz constant $L_r = f'(1-r) < 1$.
+\end{enumerate}
+\end{theorem}
+
+\begin{proof}
+Since $\sigma(\Id + \hat{H}) \subseteq [1-\delta, 1+\delta]$, continuous functional calculus yields
+\[
+  \|\Omg(\Id + \hat{H}) - \Id\| = \sup_{h \in \sigma(\hat{H})} |f(1+h) - 1| \le K_\delta \|\hat{H}\|^2 \le C_\delta \|\hat{H}\|^2,
+\]
+where the second inequality follows from Taylor's theorem with Lagrange remainder (using $f(1) = 1$ and $f'(1) = 0$). Since $K_\delta \|\hat{H}\|^2 \le (K_\delta \delta)\|\hat{H}\| < \|\hat{H}\| \le \delta$, the ball of radius $\delta$ is forward-invariant. Setting $e_n := \|\hat{A}_n - \Id\|$, induction on $e_{n+1} \le K_\delta e_n^2$ yields $K_\delta e_n \le (K_\delta e_0)^{2^n}$. Part (3) follows immediately from $\sup_{|h| \le r} |f'(1+h)| = f'(1-r) < 1$ and the mean value theorem applied spectrally on $C^*(\Id, \hat{H})$.
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.98\textwidth]{../figures/fig3_stability_quadratic.png}
+  \caption{(a) Derivative magnitude $|f'(x)|$ highlighting the maximal symmetric contraction interval $[1-\delta, 1+\delta]$ bounded by $\xcrit \approx 0.7258$. (b) Semilog error decay $e_n = |f^{\circ n}(\xcrit) - 1|$ compared against the sharp quadratic bound ($K_\delta \approx 1.5166$) and Lagrange remainder bound ($C_\delta \approx 2.8128$) of Theorem~\ref{thm:stability}.}
+  \label{fig:stability_quadratic}
+\end{figure}
+
+\section{Iterative Spectral Partitioning}
+
+On arbitrary bounded self-adjoint operators whose spectra avoid the four boundary points separating the basins of $\{-1, 0, +1\}$, iteration of $\OmgOdd$ acts as a norm-convergent spectral discretization onto projections inside $\Acal$.
+
+\begin{theorem}[Norm Convergence to Spectral Projections]\label{thm:spectral_part}
+Let $\hat{A} \in \Asa$ satisfy
+\begin{equation}\label{eq:spectral_gap}
+  \sigma(\hat{A}) \cap \left\{-\xmax, -\frac{1}{2}, \frac{1}{2}, \xmax\right\} = \emptyset.
+\end{equation}
+Then the spectrum $\sigma(\hat{A})$ decomposes into three pairwise disjoint compact subsets
+\[
+  \Sigma_+ := \sigma(\hat{A}) \cap \left(\frac{1}{2}, \xmax\right), \quad
+  \Sigma_- := \sigma(\hat{A}) \cap \left(-\xmax, -\frac{1}{2}\right), \quad
+  \Sigma_0 := \sigma(\hat{A}) \cap B(0),
+\]
+the indicator functions $\mathbf{1}_{\Sigma_\pm}$ are continuous on $\sigma(\hat{A})$, and the corresponding spectral projections $P_\pm := \mathbf{1}_{\Sigma_\pm}(\hat{A})$ belong to $C^*(\Id, \hat{A}) \subseteq \Acal$ and satisfy $P_+ P_- = 0$. Moreover, the iterates converge in operator norm to the self-adjoint partial symmetry $P_+ - P_-$:
+\begin{equation}
+  \lim_{n \to \infty} \left\|(\OmgOdd)^{\circ n}(\hat{A}) - (P_+ - P_-)\right\| = 0.
+\end{equation}
+\end{theorem}
+
+\begin{proof}
+Because $\sigma(\hat{A})$ is compact and disjoint from $\{\pm 1/2, \pm \xmax\}$, the three sets $\Sigma_+$, $\Sigma_-$, and $\Sigma_0$ are pairwise disjoint and compact, hence clopen in $\sigma(\hat{A})$. Therefore $\mathbf{1}_{\Sigma_\pm} \in C(\sigma(\hat{A}))$, so $P_\pm = \mathbf{1}_{\Sigma_\pm}(\hat{A}) \in C^*(\Id, \hat{A})$ are orthogonal self-adjoint projections.
+
+By Theorem~\ref{thm:fixed_points}, after one iterate $\fodd(\Sigma_+) \subseteq (1/2, 1]$, on which the continuous functions $\fodd^{\circ n}$ increase monotonically and pointwise to $1$; similarly, $\fodd(\Sigma_-) \subseteq [-1, -1/2)$, on which $\fodd^{\circ n}$ decrease monotonically to $-1$, and $|\fodd(\Sigma_0)| \subseteq [0, 1/2)$, on which $|\fodd^{\circ n}|$ decrease monotonically to $0$. By Dini's theorem on each compact set $\Sigma_+$, $\Sigma_-$, and $\Sigma_0$, $\fodd^{\circ n}$ converges uniformly on $\sigma(\hat{A})$ to $\mathbf{1}_{\Sigma_+} - \mathbf{1}_{\Sigma_-}$. By the isometric property of continuous functional calculus,
+\[
+  \left\|(\OmgOdd)^{\circ n}(\hat{A}) - (P_+ - P_-)\right\| = \sup_{\lambda \in \sigma(\hat{A})} \left|\fodd^{\circ n}(\lambda) - \big(\mathbf{1}_{\Sigma_+}(\lambda) - \mathbf{1}_{\Sigma_-}(\lambda)\big)\right| \xrightarrow[n \to \infty]{} 0. \qedhere
+\]
+\end{proof}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.88\textwidth]{../figures/fig2_spectral_gate_iterates.png}
+  \caption{Successive iterates $\fodd^{\circ n}(\lambda)$ for $n \in \{1, 2, 3, 5, 10\}$ converging uniformly on compact subsets away from $\{\pm 1/2, \pm \xmax\}$ to the three-tier spectral gate $\mathbf{1}_{B(+1)} - \mathbf{1}_{B(-1)}$ (Theorem~\ref{thm:spectral_part}).}
+  \label{fig:spectral_gate_iterates}
+\end{figure}
+
+\begin{remark}[Coupling to Unbounded Self-Adjoint Operators]\label{rem:unbounded}
+When $D$ is an unbounded self-adjoint operator on a Hilbert space $\mathcal{H}$, $\Omg$ and $\OmgOdd$ apply via canonical bounded transforms (parameterized by a scale $\tau > 0$):
+\begin{itemize}
+  \item \emph{Positive resolvent transform:} $R_\tau(D) := (\Id + \tau D^2)^{-1} \in \mathcal{B}(\mathcal{H})_+$ maps $\sigma(D)$ into $(0, 1]$. The repelling threshold $1/2$ corresponds to $|\lambda| = \tau^{-1/2}$; whenever $\pm\tau^{-1/2} \notin \sigma(D)$, Theorem~\ref{thm:spectral_part} yields norm convergence $\Omg^{\circ n}(R_\tau(D)) \to \mathbf{1}_{(-\tau^{-1/2}, \tau^{-1/2})}(D)$, isolating the low-frequency spectral subspace (which is finite-rank whenever $D$ has compact resolvent).
+  \item \emph{Odd bounded transform:} $F_\tau(D) := \sqrt{\tau} D (\Id + \tau D^2)^{-1/2} \in \mathcal{B}(\mathcal{H})_{\mathrm{sa}}$ maps $\sigma(D)$ into $(-1, 1)$. The repelling thresholds $\pm 1/2$ correspond to $|\lambda| = (3\tau)^{-1/2}$; whenever $\pm(3\tau)^{-1/2} \notin \sigma(D)$, $(\OmgOdd)^{\circ n}(F_\tau(D))$ converges in norm to $\mathbf{1}_{((3\tau)^{-1/2}, \infty)}(D) - \mathbf{1}_{(-\infty, -(3\tau)^{-1/2})}(D)$.
+\end{itemize}
+\end{remark}
+
+\section{Symmetric Exponential Products and Commutator Order}
+
+Let $\hat{X}, \hat{Y} \in \Asa$ be non-commuting self-adjoint elements. The symmetric exponential product
+\[
+  \hat{A} := e^{\hat{X}/2} e^{\hat{Y}} e^{\hat{X}/2} \in \Apos^\times
+\]
+is strictly positive and invertible. Write $\varepsilon := \|\hat{X}\| + \|\hat{Y}\|$.
+
+\begin{proposition}[Fourth-Order Commutator Entry]\label{prop:bch}
+For sufficiently small $\varepsilon = \|\hat{X}\| + \|\hat{Y}\|$ such that $\|\hat{A} - \Id\| < 1$, let $\hat{S} := \hat{X} + \hat{Y}$ and $\hat{C}_3 := -\frac{1}{24}[\hat{X}, [\hat{X}, \hat{Y}]] - \frac{1}{12}[\hat{Y}, [\hat{X}, \hat{Y}]]$. Then:
+\begin{equation}\label{eq:bch_fourth}
+  \Omg\!\left(e^{\hat{X}/2} e^{\hat{Y}} e^{\hat{X}/2}\right) = \Id - \hat{S}^2 + \frac{1}{2}\hat{S}^3 + \frac{1}{3}\hat{S}^4 - \big(\hat{S}\hat{C}_3 + \hat{C}_3\hat{S}\big) + O(\varepsilon^5).
+\end{equation}
+In particular, commutators of $\hat{X}$ and $\hat{Y}$ vanish through third order and enter first at fourth order via $-(\hat{S}\hat{C}_3 + \hat{C}_3\hat{S})$.
+\end{proposition}
+
+\begin{proof}
+By the symmetric Baker--Campbell--Hausdorff formula \cite{Hall2015}, $\hat{A} = e^{\hat{Z}}$ with
+\[
+  \hat{Z} = \hat{S} + \hat{C}_3 + O(\varepsilon^5).
+\]
+Let $\hat{H} := \hat{A} - \Id = e^{\hat{Z}} - \Id$. Expanding the exponential through fourth order gives
+\[
+  \hat{H} = \hat{S} + \frac{1}{2}\hat{S}^2 + \left(\frac{1}{6}\hat{S}^3 + \hat{C}_3\right) + \left(\frac{1}{24}\hat{S}^4 + \frac{1}{2}(\hat{S}\hat{C}_3 + \hat{C}_3\hat{S})\right) + O(\varepsilon^5).
+\]
+Therefore:
+\begin{align*}
+  \hat{H}^2 &= \hat{S}^2 + \hat{S}^3 + \frac{7}{12}\hat{S}^4 + (\hat{S}\hat{C}_3 + \hat{C}_3\hat{S}) + O(\varepsilon^5), \\
+  \hat{H}^3 &= \hat{S}^3 + \frac{3}{2}\hat{S}^4 + O(\varepsilon^5), \\
+  \hat{H}^4 &= \hat{S}^4 + O(\varepsilon^5).
+\end{align*}
+Substituting into Theorem~\ref{thm:frechet} ($\Omg(\Id + \hat{H}) = \Id - \hat{H}^2 + \frac{3}{2}\hat{H}^3 - \frac{4}{3}\hat{H}^4 + O(\|\hat{H}\|^5)$) yields
+\[
+  \Omg(\hat{A}) = \Id - \hat{S}^2 + \left(-1 + \frac{3}{2}\right)\hat{S}^3 + \left(-\frac{7}{12} + \frac{9}{4} - \frac{4}{3}\right)\hat{S}^4 - (\hat{S}\hat{C}_3 + \hat{C}_3\hat{S}) + O(\varepsilon^5),
+\]
+and $-\frac{7}{12} + \frac{27}{12} - \frac{16}{12} = \frac{4}{12} = \frac{1}{3}$, completing the proof.
+\end{proof}
+
+\begin{remark}
+The absence of commutators through third order is the combined effect of two standard mechanisms: the symmetric splitting $e^{\hat{X}/2} e^{\hat{Y}} e^{\hat{X}/2}$ cancels the second-order commutator $[\hat{X}, \hat{Y}]$, and the vanishing first derivative $D\Omg(\Id) = 0$ (shared by any smooth map with $F(\Id) = \Id$ and $DF(\Id) = 0$) eliminates the linear $\hat{H}$ term, pushing the third-order nested commutator $\hat{C}_3$ into the fourth-order product $-(\hat{S}\hat{C}_3 + \hat{C}_3\hat{S})$.
+\end{remark}
+
+\begin{figure}[htbp]
+  \centering
+  \includegraphics[width=0.84\textwidth]{../figures/fig4_bch_fourth_order.png}
+  \caption{Log-log operator-norm scaling of the symmetric BCH non-commutative residual $\|\Omg(e^{\hat{X}/2}e^{\hat{Y}}e^{\hat{X}/2}) - \Omg(e^{\hat{S}})\|$ versus $\varepsilon = \|\hat{X}\| + \|\hat{Y}\|$, confirming $\mathcal{O}(\varepsilon^4)$ commutator entry and $\mathcal{O}(\varepsilon^5)$ remainder after subtracting $-(\hat{S}\hat{C}_3 + \hat{C}_3\hat{S})$ (Proposition~\ref{prop:bch}).}
+  \label{fig:bch_fourth_order}
+\end{figure}
+
+\section{Scope and Numerical Context}
+
+Mathematically, $\Omg$ and $\OmgOdd$ belong to the class of quadratically convergent spectral-projection iterations on unital $C^*$-algebras, alongside classical matrix-sign and polar-factor iterations such as Newton--Schulz \cite{Higham2008}. Whereas classical sign iterations partition the real line into two unbounded basins ($\{-1, +1\}$) separated by a single repeller at $0$, $\OmgOdd$ provides a smooth, closed-form $C^\infty$ generator for a three-tier spectral bandpass gate onto $\{-1, 0, +1\}$, combining a flat superattracting neutral band $(-1/2, 1/2)$ with finite outer cutoffs at $\pm\xmax$.
+
+Structurally, each step of a polynomial or rational iteration (such as Newton--Schulz or Pad\'e sign schemes) requires only matrix multiplications and linear solves, whereas direct operator evaluation of the transcendental generator $\Omg$ entails matrix logarithms and exponentials (or spectral diagonalization) at each pass. Consequently, while $\OmgOdd$ provides a compact closed-form $C^\infty$ generator for three-tier spectral gating, practical large-scale dense matrix implementations would naturally rely on polynomial or rational approximants to its scalar profile.
+
+\begin{thebibliography}{9}
+
+\bibitem{Banach1922}
+S.~Banach, \emph{Sur les op\'erations dans les ensembles abstraits et leur application aux \'equations int\'egrales}, Fundamenta Mathematicae \textbf{3} (1922), 133--181.
+
+\bibitem{Cartan1971}
+H.~Cartan, \emph{Differential Calculus}, Hermann, Paris / Houghton Mifflin, Boston, 1971.
+
+\bibitem{Hall2015}
+B.~C. Hall, \emph{Lie Groups, Lie Algebras, and Representations: An Elementary Introduction}, 2nd ed., Graduate Texts in Mathematics, vol.~222, Springer, 2015.
+
+\bibitem{Higham2008}
+N.~J. Higham, \emph{Functions of Matrices: Theory and Computation}, Society for Industrial and Applied Mathematics (SIAM), Philadelphia, PA, 2008.
+
+\bibitem{Milnor2006}
+J.~Milnor, \emph{Dynamics in One Complex Variable}, 3rd ed., Annals of Mathematics Studies, vol.~160, Princeton University Press, 2006.
+
+\bibitem{Murphy1990}
+G.~J. Murphy, \emph{$C^*$-Algebras and Operator Theory}, Academic Press, Boston, 1990.
+
+\bibitem{Pedersen1979}
+G.~K. Pedersen, \emph{$C^*$-Algebras and Their Automorphism Groups}, London Mathematical Society Monographs, vol.~14, Academic Press, London, 1979.
+
+\bibitem{Zeidler1986}
+E.~Zeidler, \emph{Nonlinear Functional Analysis and Its Applications, Vol.~I: Fixed-Point Theorems}, Springer-Verlag, New York, 1986.
+
+\end{thebibliography}
+
+\end{document}
